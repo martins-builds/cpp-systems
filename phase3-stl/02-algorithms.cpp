@@ -9,6 +9,10 @@ struct Sample {
     short ax, ay, az;
 };
 
+double mean(const std::vector<Sample>&){
+    
+}
+
 int main() {
     std::vector<Sample> data{
         {0, 120, 0, 980}, {10, -300, 5, 981}, {20, 990, 0, 980},
