@@ -56,7 +56,7 @@ int main() {
 
     std::cout << "before " << data.size() << "\n";
     data.erase(std::remove_if(data.begin(), data.end(),
-        [](const Sample& s) { return /* true for samples to delete */; }),
+        [](const Sample& s) { return true; }),
     data.end());
     std::cout << "after " << data.size() << "\n";
 }
