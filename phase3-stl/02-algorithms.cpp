@@ -2,6 +2,7 @@
 #include <iostream>
 #include <numeric>
 #include <vector>
+#include <cstdlib>
 
 struct Sample {
     unsigned int t;
