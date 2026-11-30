@@ -18,7 +18,7 @@ int main() {
     // min / max / mean of ax
     auto mm = std::minmax_element(data.begin(), data.end(),
         [](const Sample& a, const Sample& b) { return a.ax < b.ax; });
-    long sum = std::accumulate(data.begin(), data.end(), 0L,
+    long sum = std::accumulate(data.begin(), data.end(), 0,
         [](long acc, const Sample& s) { return acc + s.ax; });
     std::cout << "ax min " << mm.first->ax << " max " << mm.second->ax
               << " mean " << static_cast<double>(sum) / data.size() << "\n";
