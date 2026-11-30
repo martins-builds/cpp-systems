@@ -10,7 +10,8 @@ struct Sample {
 };
 
 double mean(const std::vector<Sample>&){
-    
+    long sum = std::accumulate(data.begin(), data.end(), 0.0,
+        [](long acc, const Sample& s) { return acc + s.ax; });
 }
 
 int main() {
