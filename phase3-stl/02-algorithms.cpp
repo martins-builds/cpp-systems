@@ -9,9 +9,11 @@ struct Sample {
     short ax, ay, az;
 };
 
-double mean(const std::vector<Sample>&){
-    long sum = std::accumulate(data.begin(), data.end(), 0.0,
-        [](long acc, const Sample& s) { return acc + s.ax; });
+double mean(const std::vector<Sample>& v) {
+    if (v.empty()) return 0.0;
+    double sum = std::accumulate(v.begin(), v.end(), 0.0,
+        [](double acc, const Sample& s) { return acc + s.ay; });
+    return /* ... */;
 }
 
 int main() {
@@ -43,4 +45,6 @@ int main() {
         [](const Sample& a, const Sample& b) { return a.ax > b.ax; });
     for (const auto& s : data) std::cout << s.t << ":" << s.ax << " ";
     std::cout << "\n";
+
+    mean(data);
 }
