@@ -13,7 +13,7 @@ double mean(const std::vector<Sample>& v) {
     if (v.empty()) return 0.0;
     double sum = std::accumulate(v.begin(), v.end(), 0.0,
         [](double acc, const Sample& s) { return acc + s.ay; });
-    return /* ... */;
+    return sum / v.size();
 }
 
 int main() {
