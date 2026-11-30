@@ -52,4 +52,6 @@ int main() {
         [](const Sample& s) { return s.ax > 5000; });
     std::cout << " t=" << none->t << "\n";
 
+    if (none != data.end()) std::cout << "t=" << none->t << "\n";
+    else std::cout << "not found\n";
 }
