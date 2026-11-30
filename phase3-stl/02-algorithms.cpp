@@ -46,5 +46,5 @@ int main() {
     for (const auto& s : data) std::cout << s.t << ":" << s.ax << " ";
     std::cout << "\n";
 
-    mean(data);
+    std::cout << "mean ay " << mean(data) << "\n";
 }
