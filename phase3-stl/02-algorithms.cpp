@@ -59,4 +59,7 @@ int main() {
         [](const Sample& s) { return s.az != 980; }),
     data.end());
     std::cout << "after " << data.size() << "\n";
+
+    for (const auto& s : data) std::cout << s.t << " ";
+    std::cout << "\n";
 }
