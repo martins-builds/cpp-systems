@@ -56,7 +56,7 @@ int main() {
 
     std::cout << "before " << data.size() << "\n";
     data.erase(std::remove_if(data.begin(), data.end(),
-        [](const Sample& s) { return true; }),
+        [](const Sample& s) { return s.az != 980; }),
     data.end());
     std::cout << "after " << data.size() << "\n";
 }
