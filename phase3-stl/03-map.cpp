@@ -39,7 +39,7 @@ int main() {
 
     // counting labels
     std::vector<std::string> labels{"walk", "sit", "walk", "run", "sit", "walk"};
-    std::map<std::string, int> counts;
+    std::unordered_map<std::string, int> counts;
     for (const auto& l : labels) counts[l]++;
 
     for (const auto& [name, n] : counts)
