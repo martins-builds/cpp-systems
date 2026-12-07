@@ -39,7 +39,7 @@ int main() {
                   << " mean " << static_cast<double>(st.sum) / st.n << "\n";
 
     // counting labels
-    std::vector<std::string> labels{"walk", "sit", "walk", "run", "sit", "walk"};
+    std::vector<std::string> labels{"walk", "sit", "walk", "run", "sit", "walk", "stand", "lie"};
     std::unordered_map<std::string, int> counts;
     for (const auto& l : labels) counts[l]++;
 
