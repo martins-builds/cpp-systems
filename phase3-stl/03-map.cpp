@@ -39,7 +39,7 @@ int main() {
                   << " mean " << static_cast<double>(st.sum) / st.n << "\n";
 
     // counting labels
-    std::vector<std::string> labels{"walk", "sit", "walk", "run", "sit", "walk", "stand", "lie"};
+    std::vector<std::string> labels{"walk", "sit", "walk", "run", "sit", "walk"};
     std::unordered_map<std::string, int> counts;
     for (const auto& l : labels) counts[l]++;
 
@@ -47,8 +47,6 @@ int main() {
         std::cout << name << ": " << n << "\n";
 
     // safe lookup
-    auto r = counts.find("run"); if (r != counts.end()) std::cout << r->second << "\n";
-    counts.at("jump");
     auto it = counts.find("jump");
     if (it == counts.end()) std::cout << "jump: none\n";
     std::cout << "size " << counts.size() << "\n";
