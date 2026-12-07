@@ -3,6 +3,17 @@
 #include <string>
 #include <vector>
 
+struct Sample { unsigned int t; short ax, ay, az; };
+
+// one function updates a Stats for one new value
+void add(Stats& s, int v) {
+    if (s.n == 0) s.min = s.max = v;
+    if (v < s.min) s.min = v;
+    if (v > s.max) s.max = v;
+    s.sum += v;
+    s.n++;
+}
+
 struct Stats {
     int min = 0, max = 0;
     long sum = 0;
