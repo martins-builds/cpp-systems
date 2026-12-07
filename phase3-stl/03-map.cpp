@@ -21,6 +21,16 @@ void add(Stats& s, int v) {
 }
 
 int main() {
+    std::vector<Sample> data{
+    {0, 120, 0, 980}, {10, -300, 5, 981}, {20, 990, 0, 980},
+    {30, -1000, 0, 979}, {40, 50, 3, 980}, {50, 700, 0, 980},
+    };
+
+    std::map<std::string, Stats> stats;
+    for (const auto& s : data) {
+        add(stats["ax"], s.ax);
+        // you add the same line for "ay" and "az"
+    }
     // counting labels
     std::vector<std::string> labels{"walk", "sit", "walk", "run", "sit", "walk"};
     std::map<std::string, int> counts;
