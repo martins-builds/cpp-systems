@@ -47,6 +47,7 @@ int main() {
         std::cout << name << ": " << n << "\n";
 
     // safe lookup
+    std::cout << counts["jump"] << " " << counts.size() << "\n";
     auto it = counts.find("jump");
     if (it == counts.end()) std::cout << "jump: none\n";
     std::cout << "size " << counts.size() << "\n";
