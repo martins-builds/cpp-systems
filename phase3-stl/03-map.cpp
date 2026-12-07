@@ -3,6 +3,12 @@
 #include <string>
 #include <vector>
 
+struct Stats {
+    int min = 0, max = 0;
+    long sum = 0;
+    int n = 0;
+};
+
 struct Sample { unsigned int t; short ax, ay, az; };
 
 // one function updates a Stats for one new value
@@ -13,12 +19,6 @@ void add(Stats& s, int v) {
     s.sum += v;
     s.n++;
 }
-
-struct Stats {
-    int min = 0, max = 0;
-    long sum = 0;
-    int n = 0;
-};
 
 int main() {
     // counting labels
