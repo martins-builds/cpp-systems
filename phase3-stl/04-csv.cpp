@@ -36,7 +36,7 @@ std::vector<Sample> load_csv(const std::string& path) {
         }
 
         if (v.size() != 7) {
-            std::cerr << "skipping bad line: " << line << "\n";
+            skipped++;
             continue;
         }
         out.push_back({static_cast<unsigned int>(v[0]),
