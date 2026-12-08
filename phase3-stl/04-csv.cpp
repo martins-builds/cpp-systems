@@ -28,7 +28,12 @@ std::vector<Sample> load_csv(const std::string& path) {
         std::stringstream ss(line);
         std::string field;
         std::vector<int> v;
-        while (std::getline(ss, field, ',')) v.push_back(std::stoi(field));
+        try {                                          
+            while (std::getline(ss, field, ',')) v.push_back(std::stoi(field));
+        } catch (const std::exception&) {              
+            skipped++;                                 
+            continue;                                  
+        }
 
         if (v.size() != 7) {
             std::cerr << "skipping bad line: " << line << "\n";
