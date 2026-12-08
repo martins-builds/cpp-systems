@@ -36,9 +36,15 @@ std::vector<Sample> load_csv(const std::string& path) {
     int skipped = 0;
     std::string line;
     std::getline(in, line);                          // skip the header
+    bool first = true;
 
     while (std::getline(in, line)) {
+        if (first) std::cout << "Size without \\r strip: " << line.size() << "\n";
         if (!line.empty() && line.back() == '\r') line.pop_back();
+        if (first) {
+            std::cout << "Size with \\r strip: " << line.size() << "\n";
+            first = false;
+        }
         if (line.empty()) continue;
 
         std::stringstream ss(line);
