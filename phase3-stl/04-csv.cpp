@@ -17,6 +17,7 @@ std::vector<Sample> load_csv(const std::string& path) {
     }
 
     std::vector<Sample> out;
+    int skipped = 0;
     std::string line;
     std::getline(in, line);                          // skip the header
 
