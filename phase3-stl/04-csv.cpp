@@ -1,0 +1,57 @@
+#include <fstream>
+#include <iostream>
+#include <sstream>
+#include <string>
+#include <vector>
+
+struct Sample {
+    unsigned int t;
+    short ax, ay, az, gx, gy, gz;
+};
+
+std::vector<Sample> load_csv(const std::string& path) {
+    std::ifstream in(path);
+    if (!in) {
+        std::cerr << "error: cannot open " << path << "\n";
+        return {};
+    }
+
+    std::vector<Sample> out;
+    std::string line;
+    std::getline(in, line);                          // skip the header
+
+    while (std::getline(in, line)) {
+        if (!line.empty() && line.back() == '\r') line.pop_back();
+        if (line.empty()) continue;
+
+        std::stringstream ss(line);
+        std::string field;
+        std::vector<int> v;
+        while (std::getline(ss, field, ',')) v.push_back(std::stoi(field));
+
+        if (v.size() != 7) {
+            std::cerr << "skipping bad line: " << line << "\n";
+            continue;
+        }
+        out.push_back({static_cast<unsigned int>(v[0]),
+                       static_cast<short>(v[1]), static_cast<short>(v[2]),
+                       static_cast<short>(v[3]), static_cast<short>(v[4]),
+                       static_cast<short>(v[5]), static_cast<short>(v[6])});
+    }
+    return out;
+}
+
+int main(int argc, char** argv) {
+    if (argc != 2) {
+        std::cerr << "usage: " << argv[0] << " <recording.csv>\n";
+        return 1;
+    }
+    auto data = load_csv(argv[1]);
+    if (data.empty()) {
+        std::cerr << "no samples\n";
+        return 1;
+    }
+    std::cout << "samples: " << data.size() << "\n";
+    std::cout << "first t=" << data.front().t << " last t=" << data.back().t << "\n";
+    return 0;
+}
