@@ -4,11 +4,26 @@
 #include <string>
 #include <vector>
 #include <exception>
+#include <map>
+
+struct Stats {
+    int min = 0, max = 0;
+    long sum = 0;
+    int n = 0;
+};
 
 struct Sample {
     unsigned int t;
     short ax, ay, az, gx, gy, gz;
 };
+
+void add(Stats& s, int v) {
+    if (s.n == 0) s.min = s.max = v;
+    if (v < s.min) s.min = v;
+    if (v > s.max) s.max = v;
+    s.sum += v;
+    s.n++;
+}
 
 std::vector<Sample> load_csv(const std::string& path) {
     std::ifstream in(path);
@@ -51,6 +66,7 @@ std::vector<Sample> load_csv(const std::string& path) {
 }
 
 int main(int argc, char** argv) {
+    std::map<std::string, Stats> stats;
     if (argc != 2) {
         std::cerr << "usage: " << argv[0] << " <recording.csv>\n";
         return 1;
@@ -62,5 +78,17 @@ int main(int argc, char** argv) {
     }
     std::cout << "samples: " << data.size() << "\n";
     std::cout << "first t=" << data.front().t << " last t=" << data.back().t << "\n";
+    
+    for (const auto& s : data) {
+        add(stats["ax"], s.ax);
+        add(stats["ay"], s.ay);
+        add(stats["az"], s.az);
+        add(stats["gx"], s.gx);
+        add(stats["gy"], s.gy);
+        add(stats["gz"], s.gz);
+    }
+    for (const auto& [name, st] : stats)
+        std::cout << name << " min " << st.min << " max " << st.max
+                << " mean " << static_cast<double>(st.sum) / st.n << "\n";
     return 0;
 }
