@@ -44,6 +44,8 @@ std::vector<Sample> load_csv(const std::string& path) {
                        static_cast<short>(v[3]), static_cast<short>(v[4]),
                        static_cast<short>(v[5]), static_cast<short>(v[6])});
     }
+    if (skipped > 0)                                   
+        std::cerr << "skipped " << skipped << " bad lines\n";
     return out;
 }
 
