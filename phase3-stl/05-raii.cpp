@@ -24,6 +24,11 @@ void early_exit(bool fail) {
     std::cout << "work done\n";
 }
 
+void newFunc(bool fail){
+    Tracer* t = new Tracer("raw");
+    if (fail) return; 
+    delete t;
+}
 int main() {
     early_exit(true);
     early_exit(false);
@@ -41,5 +46,9 @@ int main() {
         std::cout << "count " << s1.use_count() << "\n";
     }
     std::cout << "count " << s1.use_count() << "\n";
+
+    newFunc(true);
+    newFunc(false);
+    
     return 0;
 }
