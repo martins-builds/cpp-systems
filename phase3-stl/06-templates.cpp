@@ -1,6 +1,7 @@
 #include <array>
 #include <cstddef>
 #include <iostream>
+#include <cassert>
 
 struct Sample { unsigned int t; short ax, ay, az; };
 
@@ -39,21 +40,19 @@ private:
 };
 
 int main() {
-    std::cout << clamp_to(15, 0, 10) << "\n";
-    std::cout << clamp_to(-2.5, -1.0, 1.0) << "\n";
-
-    FixedBuffer<int, 3> a;
-    for (int i = 1; i <= 4; i++)
-        std::cout << "push " << i << ": " << (a.push(i) ? "ok" : "full") << "\n";
-    int x = 0;
-    while (a.pop(x)) std::cout << "pop " << x << "\n";
-
-    FixedBuffer<Sample, 2> b;
-    b.push({0, 120, 0, 980});
-    b.push({10, -300, 5, 981});
-    Sample s{};
-    b.pop(s);
-    std::cout << "first t=" << s.t << " size " << b.size()
-              << " cap " << FixedBuffer<Sample, 2>::capacity() << "\n";
+    FixedBuffer<int, 5> buf;
+    int next_in = 0, next_out = 0;
+    for (int round = 0; round < 1000; round++) {
+        for (int i = 0; i < 3; i++) buf.push(next_in++);
+        for (int i = 0; i < 3; i++) {
+            int v = -1;
+            bool ok = buf.pop(v);
+            assert(ok);                  // the buffer must not be empty
+            assert(v == next_out);       // values must come out in order
+            next_out++;
+        }
+    }
+    assert(buf.size() == 0);
+    std::cout << "wraparound test passed\n";
     return 0;
 }
