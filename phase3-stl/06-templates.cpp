@@ -38,7 +38,7 @@ int main() {
     std::cout << clamp_to(15, 0, 10) << "\n";
     std::cout << clamp_to(-2.5, -1.0, 1.0) << "\n";
 
-    FixedBuffer<int, 3> a;
+    FixedBuffer<int, 0> a;
     for (int i = 1; i <= 4; i++)
         std::cout << "push " << i << ": " << (a.push(i) ? "ok" : "full") << "\n";
     int x = 0;
