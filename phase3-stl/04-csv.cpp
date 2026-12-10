@@ -5,6 +5,24 @@
 #include <vector>
 #include <exception>
 #include <map>
+#include <chrono>
+#include <utility>
+
+class ScopedTimer {
+public:
+    explicit ScopedTimer(std::string label)
+        : label_(std::move(label)), start_(std::chrono::steady_clock::now()) {}
+    ~ScopedTimer() {
+        auto end = std::chrono::steady_clock::now();
+        auto us = std::chrono::duration_cast<std::chrono::microseconds>(end - start_).count();
+        std::cout << label_ << ": " << us / 1000.0 << " ms\n";
+    }
+    ScopedTimer(const ScopedTimer&) = delete;
+    ScopedTimer& operator=(const ScopedTimer&) = delete;
+private:
+    std::string label_;
+    std::chrono::steady_clock::time_point start_;
+};
 
 struct Stats {
     int min = 0, max = 0;
@@ -77,7 +95,12 @@ int main(int argc, char** argv) {
         std::cerr << "usage: " << argv[0] << " <recording.csv>\n";
         return 1;
     }
-    auto data = load_csv(argv[1]);
+        std::vector<Sample> data;
+    {
+        ScopedTimer t("load_csv");
+        data = load_csv(argv[1]);
+    }
+
     if (data.empty()) {
         std::cerr << "no samples\n";
         return 1;
