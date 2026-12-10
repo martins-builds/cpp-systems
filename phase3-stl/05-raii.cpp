@@ -40,15 +40,18 @@ int main() {
     std::cout << "p is " << (p ? "set" : "null") << "\n";
     std::cout << "q->ax " << q->ax << "\n";
 
-    auto s1 = std::make_shared<Tracer>("shared");
-    {
-        auto s2 = s1;
-        std::cout << "count " << s1.use_count() << "\n";
-    }
+        auto s1 = std::make_shared<Tracer>("shared");
+    auto s2 = s1;
+    auto s3 = s1;
     std::cout << "count " << s1.use_count() << "\n";
 
+    s1.reset();
+    std::cout << "after reset: s1 " << s1.use_count()
+              << " s2 " << s2.use_count()
+              << " s3 " << s3.use_count() << "\n";
+    
     newFunc(true);
     newFunc(false);
-    
+
     return 0;
 }
