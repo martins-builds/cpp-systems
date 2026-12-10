@@ -14,13 +14,15 @@ class FixedBuffer {
     static_assert(N > 0, "capacity must be positive");
 public:
     bool push(const T& v) {
-        if (count_ == N) 
-        data_[head_] = v;              
-        return true;
-        data_[(head_ + count_) % N] = v;
-        ++count_;
+    if (count_ == N) {
+        data_[head_] = v;
+        head_ = (head_ + 1) % N;
         return true;
     }
+    data_[(head_ + count_) % N] = v;
+    ++count_;
+    return true;
+}
     bool pop(T& out) {
         if (count_ == 0) return false;              // empty
         out = data_[head_];
