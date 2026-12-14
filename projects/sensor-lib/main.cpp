@@ -41,7 +41,7 @@ int main(int argc, char** argv) {
                   << " ax mean " << ws["ax"].mean()
                   << " std " << ws["ax"].stddev() << "\n";
     }
-        StreamWindow<200> sw(100);
+    StreamWindow<200> sw(100);
     int ready = 0;
     for (const auto& s : r.samples) {
         if (sw.push(s)) {
@@ -55,6 +55,16 @@ int main(int argc, char** argv) {
         }
     }
     std::cout << "stream windows: " << ready << "\n";
-    
+
+    StreamWindow<200> sw2(50);
+    int ready2 = 0;
+    for (const auto& s : r.samples)
+        if (sw2.push(s)) ++ready2;
+    std::cout << "hop 50: stream " << ready2
+              << " batch " << make_windows(r.samples.size(), 200, 50).size() << "\n";
+
+    StreamWindow<200> sw3(0);
+    for (int i = 0; i < 200; i++) sw3.push(r.samples[i]);
+    std::cout << "survived\n";
     return 0;
 }

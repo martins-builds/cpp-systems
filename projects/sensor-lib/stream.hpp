@@ -11,7 +11,7 @@
 template <std::size_t Size>
 class StreamWindow {
 public:
-    explicit StreamWindow(std::size_t hop) : hop_(hop == 0 ? 1 : hop) {}
+    explicit StreamWindow(std::size_t hop) : hop_((hop == 0 ? 1 : hop)) {}
 
     // feed one sample; returns true when a full window is ready
     bool push(const Sample& s) {
