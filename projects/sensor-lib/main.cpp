@@ -4,6 +4,7 @@
 #include "loader.hpp"
 #include "stats.hpp"
 #include "window.hpp"
+#include "stream.hpp"
 
 int main(int argc, char** argv) {
     if (argc != 2) {
@@ -40,5 +41,20 @@ int main(int argc, char** argv) {
                   << " ax mean " << ws["ax"].mean()
                   << " std " << ws["ax"].stddev() << "\n";
     }
+        StreamWindow<200> sw(100);
+    int ready = 0;
+    for (const auto& s : r.samples) {
+        if (sw.push(s)) {
+            if (ready < 3) {
+                auto ws = sw.stats();
+                std::cout << "  stream window " << ready << " t=" << sw.start_time()
+                          << " ax mean " << ws["ax"].mean()
+                          << " std " << ws["ax"].stddev() << "\n";
+            }
+            ++ready;
+        }
+    }
+    std::cout << "stream windows: " << ready << "\n";
+    
     return 0;
 }
