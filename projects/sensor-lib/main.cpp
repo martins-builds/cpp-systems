@@ -3,6 +3,7 @@
 
 #include "loader.hpp"
 #include "stats.hpp"
+#include "window.hpp"
 
 int main(int argc, char** argv) {
     if (argc != 2) {
@@ -28,5 +29,16 @@ int main(int argc, char** argv) {
     for (const auto& [name, st] : stats)
         std::cout << "  " << name << " min " << st.min << " max " << st.max
                   << " mean " << st.mean() << " std " << st.stddev() << "\n";
+    
+    auto windows = make_windows(r.samples.size(), 200, 100);   // 2 s windows, 50% overlap
+    std::cout << "windows: " << windows.size() << "\n";
+    for (std::size_t i = 0; i < windows.size() && i < 3; i++) {
+        const Window& w = windows[i];
+        auto first = r.samples.begin() + w.start;
+        auto ws = compute_stats(first, first + w.size);
+        std::cout << "  window " << i << " t=" << r.samples[w.start].t
+                  << " ax mean " << ws["ax"].mean()
+                  << " std " << ws["ax"].stddev() << "\n";
+    }
     return 0;
 }
