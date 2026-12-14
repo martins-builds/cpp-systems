@@ -1,6 +1,8 @@
 #include <iostream>
+#include <iomanip>
 
 #include "loader.hpp"
+#include "stats.hpp"
 
 int main(int argc, char** argv) {
     if (argc != 2) {
@@ -20,5 +22,11 @@ int main(int argc, char** argv) {
     std::cout << "skipped: " << r.skipped << "\n";
     std::cout << "first t=" << r.samples.front().t
               << " last t=" << r.samples.back().t << "\n";
+              
+    auto stats = compute_stats(r.samples);
+    std::cout << std::fixed << std::setprecision(2);
+    for (const auto& [name, st] : stats)
+        std::cout << "  " << name << " min " << st.min << " max " << st.max
+                  << " mean " << st.mean() << "\n";
     return 0;
 }
