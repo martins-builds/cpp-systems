@@ -34,6 +34,22 @@ struct Stats {
 }
 };
 
+inline void add_sample(std::map<std::string, Stats>& stats, const Sample& s) {
+    stats["ax"].add(s.ax);
+    stats["ay"].add(s.ay);
+    stats["az"].add(s.az);
+    stats["gx"].add(s.gx);
+    stats["gy"].add(s.gy);
+    stats["gz"].add(s.gz);
+}
+
+template <typename It>
+std::map<std::string, Stats> compute_stats(It first, It last) {
+    std::map<std::string, Stats> stats;
+    for (It it = first; it != last; ++it) add_sample(stats, *it);
+    return stats;
+}
+
 template <typename It>
 std::map<std::string, Stats> compute_stats(It first, It last) {
     std::map<std::string, Stats> stats;
