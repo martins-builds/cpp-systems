@@ -50,20 +50,6 @@ std::map<std::string, Stats> compute_stats(It first, It last) {
     return stats;
 }
 
-template <typename It>
-std::map<std::string, Stats> compute_stats(It first, It last) {
-    std::map<std::string, Stats> stats;
-    for (It it = first; it != last; ++it) {
-        stats["ax"].add(it->ax);
-        stats["ay"].add(it->ay);
-        stats["az"].add(it->az);
-        stats["gx"].add(it->gx);
-        stats["gy"].add(it->gy);
-        stats["gz"].add(it->gz);
-    }
-    return stats;
-}
-
 inline std::map<std::string, Stats> compute_stats(const std::vector<Sample>& data) {
     return compute_stats(data.begin(), data.end());
 }
